@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:surname_mobprog/screens/home_screen.dart';
+import 'package:surname_mobprog/screens/newsfeed_screen.dart';
 
 void main() {
   runApp(const MainApp());
@@ -9,12 +12,21 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: Scaffold(
-        body: Center(
-          child: Text('Hello Mark Ryan Acoba!'),
-        ),
-      ),
+    return ScreenUtilInit(
+      designSize: const Size(412, 715),
+      minTextAdapt: true,
+      splitScreenMode: true,
+      builder: (_, child) {
+        return MaterialApp(
+          debugShowCheckedModeBanner: false,
+          title: 'Facebook Replication',
+          initialRoute: "/home",
+          routes: {
+            "/newsfeed": (context) => const NewsfeedScreen(),
+            "/home": (context) => const HomeScreen(),
+          },
+        );
+      },
     );
   }
 }
