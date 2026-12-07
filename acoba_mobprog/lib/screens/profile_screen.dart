@@ -209,7 +209,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       children: [
         CustomInformation(
           name: 'Works',
-          post: 'Krusty Crab',
+          post: 'National University',
           description: 'Description',
           imageUrl: 'https://picsum.photos/id/1062/200/200',
         ),
