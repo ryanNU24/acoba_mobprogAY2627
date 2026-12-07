@@ -5,6 +5,7 @@ import '../constants.dart';
 import '../widgets/custom_text.dart';
 import 'newsfeed_screen.dart';
 import 'notification_screen.dart';
+import 'profile_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -17,7 +18,7 @@ class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
   final PageController _pageController = PageController();
 
-  static const _titles = ['Facebook', 'Notifications', 'Profile'];
+  static const _titles = ['facebook', 'Notifications', 'Ryan Acoba'];
 
   @override
   void dispose() {
@@ -36,7 +37,7 @@ class _HomeScreenState extends State<HomeScreen> {
         title: CustomText(
           text: _titles[_selectedIndex],
           fontSize: ScreenUtil().setSp(25),
-          color: isHome ? fbPrimary : fbDarkPrimary,
+          color: _selectedIndex == 1 ? fbDarkPrimary : fbPrimary,
           fontFamily: isHome ? 'Klavika' : 'Frutiger',
           fontWeight: FontWeight.w700,
         ),
@@ -49,7 +50,7 @@ class _HomeScreenState extends State<HomeScreen> {
         children: const [
           NewsfeedScreen(),
           NotificationScreen(),
-          _ProfileScreen(),
+          ProfileScreen(),
         ],
       ),
       bottomNavigationBar: BottomNavigationBar(
@@ -60,33 +61,18 @@ class _HomeScreenState extends State<HomeScreen> {
         showSelectedLabels: false,
         showUnselectedLabels: false,
         items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home),
+            label: 'Home',
+          ),
           BottomNavigationBarItem(
             icon: Icon(Icons.notifications),
             label: 'Notifications',
           ),
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
-        ],
-      ),
-    );
-  }
-}
-
-class _ProfileScreen extends StatelessWidget {
-  const _ProfileScreen();
-
-  @override
-  Widget build(BuildContext context) {
-    return const Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          CircleAvatar(
-            radius: 40,
-            backgroundImage: AssetImage('assets/images/NUCCITLogo_Black.png'),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person),
+            label: 'Profile',
           ),
-          SizedBox(height: 12),
-          Text('Ryan'),
         ],
       ),
     );

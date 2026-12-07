@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../widgets/notification.dart' as notif;
+import '../widgets/custom_info.dart' as notif;
 
 class NotificationScreen extends StatelessWidget {
   const NotificationScreen({super.key});
@@ -26,7 +26,7 @@ class NotificationScreen extends StatelessWidget {
       itemBuilder: (context, index) {
         final name = _names[index % _names.length];
 
-        return notif.Notification(
+        return notif.CustomInformation(
           name: name,
           post: 'Update ${index + 1}',
           description: 'Shared on Facebook.',

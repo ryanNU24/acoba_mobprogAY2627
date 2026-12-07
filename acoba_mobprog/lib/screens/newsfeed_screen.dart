@@ -1,21 +1,57 @@
 import 'package:flutter/material.dart';
 
-import '../widgets/newsfeed_card.dart';
+import '../widgets/post_card.dart';
 
 class NewsfeedScreen extends StatelessWidget {
   const NewsfeedScreen({super.key});
 
   static const _posts = [
-    (name: 'Ryan', message: 'Kamusta?', date: 'December 1', likes: 108, placeholder: false),
-    (name: 'Roben Juanatas', message: 'Kicking off the holiday season!', date: 'December 2', likes: 809, placeholder: true),
-    (name: 'Mia', message: 'Our group finished the app prototype.', date: 'December 3', likes: 31, placeholder: false),
-    (name: 'Alex', message: 'Here’s a look at our project board.', date: 'December 4', likes: 47, placeholder: true),
-    (name: 'Sam', message: 'Anyone up for a study session?', date: 'December 5', likes: 16, placeholder: false),
-    (name: 'Ella', message: 'Photos from the campus fair.', date: 'December 6', likes: 62, placeholder: true),
-    (name: 'Noah', message: 'Thanks for helping with the demo!', date: 'December 7', likes: 23, placeholder: false),
-    (name: 'Lia', message: 'A sneak peek at our poster.', date: 'December 8', likes: 39, placeholder: true),
-    (name: 'Kai', message: 'Good luck on the practical exam!', date: 'December 9', likes: 54, placeholder: false),
-    (name: 'Sofia', message: 'One more photo from our exhibit.', date: 'December 10', likes: 71, placeholder: true),
+    _Post(
+      'Ryan',
+      'Kamusta?',
+      'December 1',
+      108,
+      avatarAsset: 'assets/images/profile_photo.jpg',
+    ),
+    _Post(
+      'Roben Juanatas',
+      'Kicking off the holiday season!',
+      'December 2',
+      809,
+      imageAsset: 'assets/images/owl.jpg',
+    ),
+    _Post('Mia', 'Our group finished the app prototype.', 'December 3', 31),
+    _Post(
+      'Alex',
+      'Here’s a look at our project board.',
+      'December 4',
+      47,
+      showPlaceholder: true,
+    ),
+    _Post('Sam', 'Anyone up for a study session?', 'December 5', 16),
+    _Post(
+      'Ella',
+      'Photos from the campus fair.',
+      'December 6',
+      62,
+      showPlaceholder: true,
+    ),
+    _Post('Noah', 'Thanks for helping with the demo!', 'December 7', 23),
+    _Post(
+      'Lia',
+      'A sneak peek at our poster.',
+      'December 8',
+      39,
+      showPlaceholder: true,
+    ),
+    _Post('Kai', 'Good luck on the practical exam!', 'December 9', 54),
+    _Post(
+      'Sofia',
+      'One more photo from our exhibit.',
+      'December 10',
+      71,
+      showPlaceholder: true,
+    ),
   ];
 
   @override
@@ -25,14 +61,36 @@ class NewsfeedScreen extends StatelessWidget {
       itemBuilder: (context, index) {
         final post = _posts[index];
 
-        return NewsfeedCard(
-          userName: post.name,
-          postContent: post.message,
-          date: post.date,
-          numOfLikes: post.likes,
-          hasImage: post.placeholder,
+        return PostCard(
+        userName: post.name,
+        postContent: post.message,
+        date: post.date,
+        numOfLikes: post.likes,
+        hasImage: post.showPlaceholder || post.imageAsset != null,
+        imageUrl: post.imageAsset,
+        profileImageUrl: post.avatarAsset,
         );
       },
     );
   }
+}
+
+class _Post {
+  const _Post(
+    this.name,
+    this.message,
+    this.date,
+    this.likes, {
+    this.showPlaceholder = false,
+    this.imageAsset,
+    this.avatarAsset,
+  });
+
+  final String name;
+  final String message;
+  final String date;
+  final int likes;
+  final bool showPlaceholder;
+  final String? imageAsset;
+  final String? avatarAsset;
 }
